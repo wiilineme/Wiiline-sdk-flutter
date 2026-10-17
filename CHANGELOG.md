@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- `esim.issue(idempotencyKey: ...)` is optional again (the API no longer requires
+  the header). Sending one is still recommended for safe retries.
+
 ## 0.3.0
 
 - Breaking: `esim.issue()` now requires `idempotencyKey` (sent as the

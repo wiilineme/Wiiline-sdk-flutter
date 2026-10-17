@@ -15,8 +15,12 @@ class EsimResource {
   ///
   /// Pass [iccid] to top up an existing eSIM instead (supported plans only;
   /// [count] must be 1).
-  Future<IssueResult> issue({required String planId, required String idempotencyKey, int count = 1, String? iccid}) async {
-    final json = await _client.request('POST', '/api/esim/issue', requestHeaders: {'Idempotency-Key': idempotencyKey}, body: {
+  /// [idempotencyKey] is optional but recommended: with a key, retrying the
+  /// same purchase (e.g. after a timeout) returns the original result instead
+  /// of buying again.
+  Future<IssueResult> issue({required String planId, String? idempotencyKey, int count = 1, String? iccid}) async {
+    final json = await _client.request('POST', '/api/esim/issue',
+        requestHeaders: idempotencyKey == null ? null : {'Idempotency-Key': idempotencyKey}, body: {
       'plan_id': planId,
       'count': count,
       if (iccid != null) 'iccid': iccid,
