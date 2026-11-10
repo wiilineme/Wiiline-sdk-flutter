@@ -83,6 +83,40 @@ class PlanCountry {
   final List<NetworkCoverage> networks;
 }
 
+/// Identity verification (eKYC / real-name registration) a plan requires.
+/// [required] is false when the plan needs none. Show [note] and [link] to
+/// the customer before purchase.
+class PlanEkyc {
+  PlanEkyc({this.required = false, this.beforeUse = false, this.countries = const [], this.link, this.note});
+  factory PlanEkyc.fromJson(Object? j) {
+    if (j is! Map<String, dynamic>) return PlanEkyc();
+    return PlanEkyc(
+      required: _bool(j['required']) ?? false,
+      beforeUse: _bool(j['before_use']) ?? false,
+      countries: j['countries'] is List ? (j['countries'] as List).map((c) => '$c').toList() : const [],
+      link: _str(j['link']),
+      note: _str(j['note']),
+    );
+  }
+
+  /// True when identity verification is needed for this plan.
+  final bool required;
+
+  /// True: verify before using the eSIM. False: only needed later
+  /// (e.g. to keep a phone number active after 31 days).
+  final bool beforeUse;
+
+  /// ISO alpha-2 codes where it applies, e.g. `['HK']`. Empty = the whole plan.
+  final List<String> countries;
+
+  /// Registration link when known; null when sent by SMS or not provided.
+  final String? link;
+
+  /// Human-readable requirement, e.g. "Real-name registration required in
+  /// Hong Kong before use: https://...".
+  final String? note;
+}
+
 /// A plan from the catalogue. [price] is the base price - the amount actually
 /// charged (with the service fee) is in [Transaction.amountCharged].
 class Plan {
@@ -107,7 +141,8 @@ class Plan {
         apn = _str(raw['apn']),
         tether = _bool(raw['tether']),
         canRenew = _bool(raw['can_renew']),
-        countries = _list(raw['countries']).map(PlanCountry.fromJson).toList();
+        countries = _list(raw['countries']).map(PlanCountry.fromJson).toList(),
+        ekyc = PlanEkyc.fromJson(raw['ekyc']);
 
   final Map<String, dynamic> raw;
 
@@ -139,6 +174,10 @@ class Plan {
   final bool? tether;
   final bool? canRenew;
   final List<PlanCountry> countries;
+
+  /// Identity verification (eKYC / real-name) this plan requires;
+  /// `ekyc.required` is false when none.
+  final PlanEkyc ekyc;
 }
 
 /// One eSIM, as returned by issue / info / order lookups.

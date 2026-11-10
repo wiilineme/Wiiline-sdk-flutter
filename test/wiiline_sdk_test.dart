@@ -45,6 +45,34 @@ void main() {
       expect(page.plans.single.price, 9.79);
       expect(page.plans.single.activationType, ActivationType.pdp);
       expect(page.plans.single.tether, isTrue);
+      // no ekyc in the response -> not required
+      expect(page.plans.single.ekyc.required, isFalse);
+    });
+
+    test('parses the eKYC requirement of a plan', () async {
+      final client = _client((r) => http.Response(jsonEncode({
+            'success': true,
+            'data': [
+              {
+                'plan_uuid': 'p2',
+                'name': 'China & Hong Kong & Macau 1 day',
+                'ekyc': {
+                  'required': true,
+                  'before_use': true,
+                  'countries': ['HK'],
+                  'link': 'https://example.com/realname',
+                  'note': 'Real-name registration required in Hong Kong before use: https://example.com/realname'
+                }
+              }
+            ],
+            'meta': {'total': 1}
+          }), 200));
+      final ekyc = (await client.plans.list()).plans.single.ekyc;
+      expect(ekyc.required, isTrue);
+      expect(ekyc.beforeUse, isTrue);
+      expect(ekyc.countries, ['HK']);
+      expect(ekyc.link, 'https://example.com/realname');
+      expect(ekyc.note, startsWith('Real-name registration required in Hong Kong'));
     });
 
     test('parses an issued eSIM, including API date formats', () async {

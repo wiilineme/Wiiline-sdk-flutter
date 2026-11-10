@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- `Plan.ekyc` (new `PlanEkyc`): identity verification (eKYC / real-name
+  registration) required by the plan - `required`, `beforeUse`, `countries`, `link`,
+  `note`. `required` is false when the plan needs none (also when the API does not
+  send the field). Show `note` and `link` to the customer before purchase.
+
 ## 0.3.1
 
 - `esim.issue(idempotencyKey: ...)` is optional again (the API no longer requires
