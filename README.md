@@ -13,8 +13,8 @@ dart pub add wiiline_sdk        # Dart server
 
 You need a Wiiline partner account and an API key. Accounts are invite-only:
 
-1. **Request access** at [wiiesim.me/register](https://wiiesim.me/register). Our team reviews the request and emails you your sign-in details.
-2. **Sign in** at [wiiesim.me/login](https://wiiesim.me/login) and test for free. To go live, **verify your account** in Settings (one-time, non-refundable **$10**).
+1. **Request access** at [connect.wiiline.me/register](https://connect.wiiline.me/register). Our team reviews the request and emails you your sign-in details.
+2. **Sign in** at [connect.wiiline.me/login](https://connect.wiiline.me/login) and test for free. To go live, **verify your account** in Settings (one-time, non-refundable **$10**).
 3. **Sign the NDA** on your dashboard, then **top up your balance**.
 4. **Create an API key** under **API Tokens** (starts with `wii_`, shown once).
 

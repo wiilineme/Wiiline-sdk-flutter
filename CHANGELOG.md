@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- README and homepage links now point to `https://connect.wiiline.me`.
+
 ## 0.6.0
 
 - Default `baseUrl` is now `https://connect.wiiline.me` (was `https://wiiesim.me`).
