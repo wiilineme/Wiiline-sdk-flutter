@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Default `baseUrl` is now `https://connect.wiiline.me` (was `https://wiiesim.me`).
+  The old address keeps working, so older versions need no change. If you set
+  `baseUrl` yourself, nothing changes for you.
+
 ## 0.3.2
 
 - `Plan.ekyc` (new `PlanEkyc`): identity verification (eKYC / real-name

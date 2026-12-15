@@ -14,7 +14,7 @@ dart pub add wiiline_sdk        # Dart server
 You need a Wiiline partner account and an API key. Accounts are invite-only:
 
 1. **Request access** at [wiiesim.me/register](https://wiiesim.me/register). Our team reviews the request and emails you your sign-in details.
-2. **Sign in** at [wiiesim.me/login](https://wiiesim.me/login) and **activate your account** (one-time $200 fee, of which **$100 is credited to your balance**).
+2. **Sign in** at [wiiesim.me/login](https://wiiesim.me/login) and test for free. To go live, **verify your account** in Settings (one-time, non-refundable **$10**).
 3. **Sign the NDA** on your dashboard, then **top up your balance**.
 4. **Create an API key** under **API Tokens** (starts with `wii_`, shown once).
 
@@ -33,7 +33,7 @@ import 'package:wiiline_sdk/wiiline_sdk.dart';
 final client = WiilineClient(apiKey: Platform.environment['WIILINE_API_KEY']);
 ```
 
-**2. In your Flutter app** - through **your own backend**, which holds the key, authenticates your user and forwards the same paths (`/api/plans`, `/api/esim/...`) to `https://wiiesim.me`:
+**2. In your Flutter app** - through **your own backend**, which holds the key, authenticates your user and forwards the same paths (`/api/plans`, `/api/esim/...`) to `https://connect.wiiline.me`:
 
 ```dart
 final client = WiilineClient(

@@ -52,7 +52,7 @@ class WiilineClient {
   }
 
   /// The public Wiiline API.
-  static const String defaultBaseUrl = 'https://wiiesim.me';
+  static const String defaultBaseUrl = 'https://connect.wiiline.me';
 
   final String? _apiKey;
   final String _baseUrl;
